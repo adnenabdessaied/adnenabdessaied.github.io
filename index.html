@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adnen Abdessaied</title>
+<meta name="description" content="Adnen Abdessaied — Member of Technical Staff at Black Forest Labs. VLM researcher working on grounded, multi-turn, and conversational vision-language models.">
+<meta name="author" content="Adnen Abdessaied">
+<meta property="og:title" content="Adnen Abdessaied">
+<meta property="og:description" content="VLM researcher at Black Forest Labs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adnenabdessaied.github.io">
+<meta property="og:image" content="https://adnenabdessaied.github.io/images/me.jpeg">
+
+<link rel="icon" type="image/jpeg" href="images/me.jpeg">
+<link rel="apple-touch-icon" href="images/me.jpeg">
+<!-- Preload the avatar so it's ready before the hero paints. -->
+<link rel="preload" as="image" href="images/me.jpeg" fetchpriority="high">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: { inlineMath: [['$','$'], ["\\(","\\)"]], processEscapes: true }
+  });
+</script>
+
+<!-- Set the theme before first paint to avoid a flash of the wrong colours.
+     Default is dark; users who toggle have their choice persisted to localStorage. -->
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      var theme = stored || "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+
+<style>
+  /* ── Palettes ────────────────────────────────────────────────────────
+     Light is the default, dark is enabled by [data-theme="dark"] on <html>.
+     The pre-paint script above seeds the attribute from localStorage or
+     prefers-color-scheme. */
+  :root, [data-theme="light"] {
+    --bg:        #f5f0eb;
+    --bg2:       #ebe5de;
+    --bg-elev:   #ffffff;
+    --fg:        #07130e;
+    --fg2:       #556659;
+    --accent:    #556659;
+    --accent2:   #3c463e;
+    --accent-soft: rgba(85, 102, 89, 0.10);
+    --accent-soft-2: rgba(85, 102, 89, 0.18);
+    --card:      #ffffff;
+    --card-grad: linear-gradient(180deg, #ffffff 0%, #f7f3ee 100%);
+    --card-hi:   rgba(255, 255, 255, 0.7);
+    --border:    #dcd6cf;
+    --border-strong: #c8c0b6;
+    --strong:    #101a15;
+    --shadow-sm: 0 1px 2px rgba(7, 19, 14, 0.04);
+    --shadow:    0 4px 18px rgba(7, 19, 14, 0.06);
+    --shadow-lg: 0 12px 36px rgba(7, 19, 14, 0.10);
+    --hero-glow: radial-gradient(circle at 50% 50%, rgba(85,102,89,0.07) 0%, transparent 60%);
+    --nav-bg:    rgba(245, 240, 235, 0.78);
+    --code-bg:   #ebe5de;
+    --selection: rgba(85, 102, 89, 0.25);
+    --red:       #b95050;
+  }
+
+  [data-theme="dark"] {
+    --bg:        #0c1310;
+    --bg2:       #131c17;
+    --bg-elev:   #16201a;
+    --fg:        #e8e2db;
+    --fg2:       #9fb09d;
+    --accent:    #b6c8b3;
+    --accent2:   #d6e0d2;
+    --accent-soft: rgba(182, 200, 179, 0.10);
+    --accent-soft-2: rgba(182, 200, 179, 0.20);
+    --card:      #16201a;
+    --card-grad: linear-gradient(180deg, #1a241e 0%, #131c17 100%);
+    --card-hi:   rgba(255, 255, 255, 0.04);
+    --border:    #263028;
+    --border-strong: #324036;
+    --strong:    #f4efe7;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow:    0 6px 22px rgba(0, 0, 0, 0.40);
+    --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+    --hero-glow: radial-gradient(circle at 50% 50%, rgba(182, 200, 179, 0.08) 0%, transparent 60%);
+    --nav-bg:    rgba(12, 19, 16, 0.78);
+    --code-bg:   #1d2822;
+    --selection: rgba(182, 200, 179, 0.30);
+    --red:       #d97a7a;
+  }
+
+  /* Smooth crossfade when toggling themes */
+  html, body, .nav, .pub, .cv-card, .news, .hero__avatar-wrap, .theme-toggle {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv01";
+    letter-spacing: -0.005em;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--strong);
+  }
+
+  a { color: var(--accent); text-decoration: none; transition: color 0.2s ease; }
+  a:hover { color: var(--accent2); }
+
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.88em;
+    background: var(--code-bg);
+    padding: 0.08em 0.4em;
+    border-radius: 4px;
+    color: var(--accent2);
+  }
+
+  /* ── Top progress bar ─────────────────────────────────────────────── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--accent);
+    z-index: 100;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* ── Sticky nav ───────────────────────────────────────────────────── */
+  .nav {
+    position: sticky;
+    top: 0;
+    background: var(--nav-bg);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 90;
+  }
+  .nav__inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0.85rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .nav__brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--strong);
+  }
+  .nav__right {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav__links {
+    display: flex;
+    gap: 1.6rem;
+    list-style: none;
+  }
+  .nav__links a {
+    color: var(--fg2);
+    font-size: 0.92rem;
+    letter-spacing: -0.005em;
+  }
+  .nav__links a:hover { color: var(--fg); }
+
+  /* Theme toggle button */
+  .theme-toggle {
+    appearance: none;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--fg2);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: rotate(15deg);
+  }
+  .theme-toggle .icon-sun { display: none; }
+  .theme-toggle .icon-moon { display: inline; }
+  [data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+  [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+  @media (max-width: 600px) {
+    .nav__inner { padding: 0.75rem 1.25rem; }
+    .nav__links { gap: 1rem; }
+    .nav__links a { font-size: 0.85rem; }
+    .nav__right { gap: 0.85rem; }
+  }
+  @media (max-width: 480px) {
+    .nav__links li:nth-child(n+4) { display: none; }
+  }
+
+  /* ── Hero ────────────────────────────────────────────────────────── */
+  .hero {
+    /* Take exactly the visible area between the nav and the viewport
+       bottom. --nav-h is measured by sleek.js; 60px is the fallback. */
+    min-height: calc(100vh - var(--nav-h, 60px));
+    min-height: calc(100dvh - var(--nav-h, 60px));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 3.5rem 2rem 6rem;
+    position: relative;
+    overflow: hidden;
+    /* sleek.js sets --hero-progress to a 0…1 value as the user scrolls
+       past the first viewport. Children consume it for parallax. */
+    --hero-progress: 0;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: var(--hero-glow);
+    animation: pulse 9s ease-in-out infinite;
+    pointer-events: none;
+    /* additional scroll-driven scale on the glow */
+    will-change: transform, opacity;
+    transform-origin: center;
+    opacity: calc(1 - var(--hero-progress) * 0.6);
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.55; }
+    50%     { transform: scale(1.1); opacity: 1; }
+  }
+
+  /* Parallax: hero content lifts and fades as you scroll past the first
+     viewport. --hero-progress is set on .hero by sleek.js (0..1).
+     Each child gets a different translation/blur to feel layered. */
+  .hero__avatar-wrap,
+  .hero__tag,
+  .hero h1,
+  .hero__location,
+  .hero__socials,
+  .scroll-hint {
+    will-change: transform, opacity, filter;
+  }
+  .hero__avatar-wrap {
+    transform: translateY(calc(var(--hero-progress) * -60px))
+               scale(calc(1 - var(--hero-progress) * 0.18));
+    opacity: calc(1 - var(--hero-progress) * 1.6);
+  }
+  .hero__tag {
+    transform: translateY(calc(var(--hero-progress) * -90px));
+    opacity: calc(1 - var(--hero-progress) * 2);
+  }
+  .hero h1 {
+    transform: translateY(calc(var(--hero-progress) * -120px));
+    opacity: calc(1 - var(--hero-progress) * 1.8);
+    filter: blur(calc(var(--hero-progress) * 4px));
+  }
+  .hero__location {
+    transform: translateY(calc(var(--hero-progress) * -150px));
+    opacity: calc(1 - var(--hero-progress) * 2.2);
+  }
+  .hero__socials {
+    transform: translateY(calc(var(--hero-progress) * -180px));
+    opacity: calc(1 - var(--hero-progress) * 2.2);
+  }
+
+  /* Avatar — initials are a fallback. The <img> is visible by default at
+     z-index 2 and only hidden via inline onerror if it actually fails.
+     This means the photo shows up regardless of whether any JS runs. */
+  .hero__avatar-wrap {
+    position: relative;
+    width: 144px;
+    height: 144px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 5px;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.75rem;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .hero__avatar-initials {
+    position: absolute;
+    inset: 5px;
+    z-index: 1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent-soft-2) 100%);
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 2.6rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    user-select: none;
+  }
+  .hero__avatar {
+    position: absolute;
+    inset: 5px;
+    z-index: 2;
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: var(--card);
+    /* visible by default; if loading fails the inline onerror sets opacity:0 */
+  }
+
+  .hero__tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--strong);
+    position: relative;
+    z-index: 1;
+  }
+  .hero__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--fg2);
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    margin-top: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero__location .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 var(--accent-soft-2);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft-2); }
+    50%     { box-shadow: 0 0 0 6px transparent; }
+  }
+
+  .hero__socials {
+    display: flex;
+    gap: 0.65rem;
+    margin-top: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero__socials a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--fg2);
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease,
+                transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hero__socials a svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+  .hero__socials a:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ── Scroll hint ─────────────────────────────────────────────────── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 1.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--accent);
+    text-decoration: none;
+    z-index: 2;
+    /* Driven by --hero-progress (set in sleek.js): fade & lift away as you scroll */
+    --hp: var(--hero-progress, 0);
+    opacity: calc(1 - var(--hp) * 2);
+    pointer-events: auto;
+  }
+  .scroll-hint__label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .scroll-hint__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    background: var(--accent-soft);
+    animation: bob 2.2s ease-in-out infinite;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .scroll-hint__icon svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .scroll-hint:hover .scroll-hint__icon {
+    background: var(--accent);
+    color: var(--bg);
+    transform: translateY(2px) scale(1.05);
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%     { transform: translateY(7px); }
+  }
+
+  /* ── Sections ────────────────────────────────────────────────────── */
+  section {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+  /* Section number + title is now the ONLY heading per section. */
+  .section-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 1.75rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .section-number .num {
+    color: var(--fg2);
+    font-weight: 500;
+    opacity: 0.7;
+  }
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 2rem 0 0.75rem;
+  }
+
+  p { margin-bottom: 1.1rem; color: var(--fg); }
+  p.dim { color: var(--fg2); }
+  strong { color: var(--strong); font-weight: 600; }
+  em { font-style: italic; }
+
+  /* ── Reveal (progressive enhancement) ────────────────────────────────
+     Sections fade & lift in as you reach them. If JS never runs,
+     content stays visible — the hidden state only applies once
+     <html> carries the .js-reveal class (set by sleek.js on load). */
+  .reveal { opacity: 1; transform: none; }
+
+  html.js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.2,1);
+    will-change: opacity, transform;
+  }
+  html.js-reveal .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── About paragraph block ───────────────────────────────────────── */
+  .about p { line-height: 1.7; }
+  .about a {
+    background-image: linear-gradient(transparent 70%, var(--accent-soft-2) 70%);
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    transition: background-size 0.25s ease, color 0.2s ease;
+  }
+  .about a:hover {
+    background-size: 100% 100%;
+    color: var(--accent2);
+  }
+
+  /* ── News timeline ───────────────────────────────────────────────── */
+  .news {
+    position: relative;
+    background: var(--card-grad);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem 1.25rem;
+    margin: 1rem 0 0;
+    box-shadow:
+      inset 0 1px 0 var(--card-hi),
+      var(--shadow);
+    overflow: hidden;
+  }
+  .news::before {
+    /* subtle accent line on the left rail */
+    content: "";
+    position: absolute;
+    top: 1.5rem; bottom: 1.25rem;
+    left: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent) 0%, transparent 100%);
+    opacity: 0.6;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+  }
+  .news ul {
+    list-style: none;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  .news ul::-webkit-scrollbar { width: 6px; }
+  .news ul::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+  .news ul::-webkit-scrollbar-track { background: transparent; }
+  .news li {
+    display: flex;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    transition: padding-left 0.2s ease;
+  }
+  .news li:hover {
+    padding-left: 0.4rem;
+  }
+  .news li:last-child { border-bottom: none; }
+  .news .date {
+    flex: 0 0 auto;
+    width: 110px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 0.05rem;
+    letter-spacing: 0.02em;
+  }
+  .news .body { flex: 1 1 auto; color: var(--fg); }
+  .news .body a {
+    color: var(--accent2);
+    border-bottom: 1px dotted var(--fg2);
+  }
+  .news .body a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .news li { flex-direction: column; gap: 0.15rem; }
+    .news .date { width: auto; }
+  }
+
+  /* ── Publications ────────────────────────────────────────────────── */
+  #publications { counter-reset: pub-counter; }
+
+  .pub {
+    counter-increment: pub-counter;
+    position: relative;
+    background: var(--card-grad);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px;
+    padding: 1.4rem 1.6rem 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow:
+      inset 0 1px 0 var(--card-hi),
+      var(--shadow-sm);
+    transition: transform 0.25s cubic-bezier(.2,.8,.2,1),
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+  }
+  .pub::after {
+    /* counter badge in the top-right */
+    content: counter(pub-counter, decimal-leading-zero);
+    position: absolute;
+    top: 1.1rem;
+    right: 1.4rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--fg2);
+    opacity: 0.4;
+    letter-spacing: 0.05em;
+    transition: opacity 0.25s ease, color 0.25s ease;
+    pointer-events: none;
+  }
+  .pub:hover {
+    transform: translateY(-3px);
+    border-left-color: var(--accent2);
+    box-shadow:
+      inset 0 1px 0 var(--card-hi),
+      var(--shadow-lg);
+  }
+  .pub:hover::after {
+    opacity: 0.95;
+    color: var(--accent);
+  }
+  .pub__meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .pub__meta .venue { color: var(--accent); }
+  .pub__meta .year {
+    color: var(--fg2);
+    font-weight: 500;
+  }
+  .pub__title {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--strong);
+    line-height: 1.35;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+    padding-right: 2.5rem;  /* leave room for the counter */
+  }
+  .pub__authors {
+    font-size: 0.92rem;
+    color: var(--fg2);
+    line-height: 1.55;
+    margin-bottom: 0.7rem;
+  }
+  .pub__authors .me {
+    color: var(--strong);
+    font-weight: 600;
+  }
+  .pub__links {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  .pub__links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-soft-2);
+    padding: 0.32rem 0.75rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 1.85rem;
+    transition: all 0.2s ease;
+  }
+  .pub__links a:hover {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  /* Logo-only links */
+  .pub__links a svg,
+  .pub__links a img {
+    display: block;
+    width: auto;
+    height: 1rem;
+    fill: currentColor;
+  }
+  .pub__links a.is-arxiv img { height: 1.1rem; }
+  .pub__links a.is-github svg { height: 1rem; }
+
+  /* ── CV download card ────────────────────────────────────────────── */
+  .cv-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    background: var(--card-grad);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.6rem 1.85rem;
+    margin: 1rem 0 0;
+    box-shadow:
+      inset 0 1px 0 var(--card-hi),
+      var(--shadow);
+    transition: transform 0.25s cubic-bezier(.2,.8,.2,1),
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+  }
+  .cv-card::before {
+    /* soft corner accent */
+    content: "";
+    position: absolute;
+    top: -40%; right: -20%;
+    width: 60%; height: 200%;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 60%);
+    pointer-events: none;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+  }
+  .cv-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    color: inherit;
+    box-shadow:
+      inset 0 1px 0 var(--card-hi),
+      var(--shadow-lg);
+  }
+  .cv-card:hover::before { opacity: 1; }
+  .cv-card > div { position: relative; z-index: 1; }
+  .cv-card .btn { position: relative; z-index: 1; }
+
+  .cv-card__label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .cv-card__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--strong);
+  }
+  .cv-card__hint {
+    color: var(--fg2);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+  }
+  .btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.65rem 1.15rem;
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px var(--accent-soft-2);
+  }
+  .btn:hover {
+    background: var(--accent2);
+    border-color: var(--accent2);
+    color: var(--bg);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px var(--accent-soft-2);
+  }
+  @media (max-width: 600px) {
+    .cv-card { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ── Footer ──────────────────────────────────────────────────────── */
+  footer.site {
+    text-align: center;
+    padding: 3.5rem 2rem 2.5rem;
+    color: var(--fg2);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+    background: linear-gradient(180deg, transparent 0%, var(--bg2) 100%);
+  }
+  footer.site a { color: var(--fg2); border-bottom: 1px dotted var(--fg2); }
+  footer.site a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js-reveal .reveal,
+    html.js-reveal .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .hero::before, .hero__location .dot, .scroll-hint { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- ─────────────────────────────── NAV ─────────────────────────────── -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top">A. Abdessaied</a>
+    <div class="nav__right">
+      <ul class="nav__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#cv">CV</a></li>
+      </ul>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="icon-moon" aria-hidden="true">&#9789;</span>
+        <span class="icon-sun" aria-hidden="true">&#9728;</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─────────────────────────────── HERO ────────────────────────────── -->
+<header class="hero" id="top">
+  <div class="hero__avatar-wrap">
+    <span class="hero__avatar-initials" aria-hidden="true">AA</span>
+    <img class="hero__avatar" src="images/me.jpeg" alt="Adnen Abdessaied"
+         width="134" height="134"
+         loading="eager" decoding="sync" fetchpriority="high"
+         onerror="this.style.opacity='0'">
+  </div>
+  <div class="hero__tag">VLM Researcher &middot; Black Forest Labs</div>
+  <h1>Adnen Abdessaied</h1>
+  <span class="hero__location"><span class="dot"></span> Freiburg, Germany</span>
+
+  <div class="hero__socials">
+    <a href="https://scholar.google.com/citations?hl=en&user=nsuJs6QAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 1 8.5l4.2 2.48A6.5 6.5 0 0 1 12 7.5a6.5 6.5 0 0 1 6.8 3.48L23 8.5 12 2zm-6.5 9.83v.92a6.5 6.5 0 0 0 13 0v-.92A8 8 0 0 1 12 14a8 8 0 0 1-6.5-2.17z"/></svg>
+    </a>
+    <a href="https://github.com/adnenabdessaied" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-1.97c-3.2.7-3.88-1.54-3.88-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.34.95.1-.74.4-1.24.72-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.9-.39.99 0 1.98.13 2.9.39 2.21-1.49 3.18-1.18 3.18-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.68.79.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/adnen-abdessaied-452557104/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.4v1.56h.05c.47-.9 1.62-1.85 3.34-1.85 3.57 0 4.23 2.35 4.23 5.41v6.33zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.21 24 24 23.23 24 22.28V1.72C24 .77 23.21 0 22.22 0z"/></svg>
+    </a>
+    <a href="https://twitter.com/adnenabdessaied" target="_blank" rel="noopener" title="X (Twitter)" aria-label="X (Twitter)">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
+    </a>
+    <a href="mailto:adnenabdessayed@gmail.com" title="Email" aria-label="Email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    </a>
+  </div>
+
+  <a class="scroll-hint" href="#about" aria-label="Scroll to About">
+    <span class="scroll-hint__label">Scroll</span>
+    <span class="scroll-hint__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </span>
+  </a>
+</header>
+
+<!-- ─────────────────────────────── ABOUT ───────────────────────────── -->
+<section id="about" class="about reveal">
+  <p class="section-number"><span class="num">01</span> About</p>
+
+  <p>
+    I am a Member of Technical Staff at <a href="https://bfl.ai/" target="_blank" rel="noopener">Black Forest Labs</a>
+    conducting frontier VLM research. Before that, I was an AI Researcher at
+    <a href="https://aleph-alpha.com/" target="_blank" rel="noopener">Aleph Alpha Research</a>,
+    where I worked on byte-level foundational models.
+  </p>
+  <p>
+    I did my PhD at the University of Stuttgart, Germany, under the supervision of
+    <a href="https://scholar.google.de/citations?hl=de&user=QURZIzUAAAAJ" target="_blank" rel="noopener">Andreas Bulling</a>,
+    where I focused on multi-modal models at the intersection of computer vision and natural language processing.
+    Specifically, I developed novel VLMs geared towards conversational tasks such as visual and video dialog.
+  </p>
+  <p>
+    I hold a BSc and an MSc in the elite study program <em>Simulation Technology</em> at the University of Stuttgart.
+    The latter was <strong>awarded with distinction</strong> and received the
+    <a href="https://www.simtech.uni-stuttgart.de/press/IC-SimTech-honors-outstanding-theses-00001/" target="_blank" rel="noopener">outstanding work award</a>
+    from the Industrial Consortium SimTech (IC SimTech).
+  </p>
+</section>
+
+<!-- ─────────────────────────────── NEWS ────────────────────────────── -->
+<section id="news" class="reveal">
+  <p class="section-number"><span class="num">02</span> News</p>
+
+  <div class="news">
+    <ul>
+      <li><span class="date">01 Nov 2025</span><span class="body">Joined <strong>Black Forest Labs</strong> as a Member of Technical Staff &mdash; VLM Researcher.</span></li>
+      <li><span class="date">29 Apr 2025</span><span class="body">Defended my PhD thesis <strong>with highest distinction (summa cum laude)</strong>.</span></li>
+      <li><span class="date">28 Apr 2025</span><span class="body">Received a travel award from <strong>CVPR&rsquo;25</strong>.</span></li>
+      <li><span class="date">01 Apr 2025</span><span class="body">Joined <a href="https://aleph-alpha.com/" target="_blank" rel="noopener">Aleph Alpha Research</a> as an AI Researcher.</span></li>
+      <li><span class="date">26 Feb 2025</span><span class="body">Paper accepted at <strong>CVPR&rsquo;25</strong>, Nashville, USA.</span></li>
+      <li><span class="date">16 Feb 2025</span><span class="body">Reviewing for <strong>ICCV&rsquo;25</strong>.</span></li>
+      <li><span class="date">18 Nov 2024</span><span class="body">Reviewing for <strong>IEEE Transactions on Image Processing</strong>.</span></li>
+      <li><span class="date">04 Nov 2024</span><span class="body">Reviewing for <strong>CVPR&rsquo;25</strong>.</span></li>
+      <li><span class="date">01 Jul 2024</span><span class="body">Paper accepted at <strong>ECCV&rsquo;24</strong>, Milano, Italy.</span></li>
+      <li><span class="date">15 Jun 2024</span><span class="body">Reviewing for <strong>CoNLL&rsquo;24</strong>.</span></li>
+      <li><span class="date">16 May 2024</span><span class="body">Paper accepted at <strong>ACL&rsquo;24</strong>, Bangkok, Thailand.</span></li>
+      <li><span class="date">20 Feb 2024</span><span class="body">Paper accepted at <strong>COLING&rsquo;24</strong>, Turin, Italy.</span></li>
+      <li><span class="date">01 Feb 2024</span><span class="body">Started an internship at the Multimodal AI Lab, TU Darmstadt with <a href="https://scholar.google.ca/citations?user=3kDtybgAAAAJ&hl=en" target="_blank" rel="noopener">Marcus Rohrbach</a> and <a href="https://scholar.google.ca/citations?hl=en&user=GHpxNQIAAAAJ" target="_blank" rel="noopener">Anna Rohrbach</a>.</span></li>
+      <li><span class="date">01 Nov 2023</span><span class="body">Reviewing for <strong>ACL Rolling Review &rsquo;23&ndash;&rsquo;24</strong>.</span></li>
+      <li><span class="date">24 Oct 2023</span><span class="body">Paper accepted at <strong>WACV&rsquo;24</strong>, Hawaii, USA.</span></li>
+      <li><span class="date">29 Sep 2023</span><span class="body">Reviewing for <strong>CHI&rsquo;24</strong>.</span></li>
+      <li><span class="date">15 Apr 2023</span><span class="body">Reviewing for <strong>ACM MM&rsquo;23</strong>.</span></li>
+      <li><span class="date">02 Feb 2023</span><span class="body">Reviewing for the <strong>Journal of Artificial Intelligence</strong>.</span></li>
+      <li><span class="date">16 Aug 2022</span><span class="body">Paper accepted at <strong>COLING&rsquo;22 [oral]</strong>, Gyeongju, Korea.</span></li>
+      <li><span class="date">27 Mar 2022</span><span class="body">Paper accepted at <strong>ACL-RepL4NLP&rsquo;22</strong>, Dublin, Ireland.</span></li>
+      <li><span class="date">01 Apr 2021</span><span class="body">My master&rsquo;s thesis received the <strong>outstanding work award</strong> from IC SimTech.</span></li>
+      <li><span class="date">28 Feb 2021</span><span class="body">Defended my MSc thesis <strong>with distinction</strong>.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ────────────────────────── PUBLICATIONS ─────────────────────────── -->
+<section id="publications" class="reveal">
+  <p class="section-number"><span class="num">03</span> Publications</p>
+
+  <article class="pub">
+    <div class="pub__meta"><span class="venue">arXiv preprint</span><span class="year">Mar 2026</span></div>
+    <div class="pub__title">A Family of LLMs Liberated from Static Vocabularies</div>
+    <div class="pub__authors">Aleph Alpha, <span class="me">Adnen Abdessaied</span>, Artur Baranowski, Lukas Balles, Michael Barlow, Fabien C. Y. Benureau, Felix Berkenkamp, Lukas Bluebaum, Bastian Boll, Thomas F. Burns, Bj&ouml;rn Deiseroth, Constantin Eichenberg, David Friede, Pablo Iyu Guerrero, Ahmed Hammam, Bastian Harren, Johann Higl, Yasser Jadidi, Carina Kauf, Johannes Messner, Jan Hendrik Metzen, Max Meuer, Vedant Nanda, Pit Neitemeier, Koen Oostermeijer, Letitia Parcalabescu, Markus Pernpointner, Felix Reinfurt, Dylan Rodriquez, Gr&eacute;gory Schott, Philipp Siedler, Martin Simonovsky, Till Speicher, Volker Stampa, Stephan W&auml;ldchen, Samuel Weinbach, Gregor Ziegltrum</div>
+    <div class="pub__links">
+      <a class="is-arxiv" href="https://arxiv.org/abs/2603.15953" target="_blank" rel="noopener" aria-label="Read on arXiv">
+        <img src="assets/img/arxiv.svg" alt=""><span>Paper</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="pub">
+    <div class="pub__meta"><span class="venue">CVPR &rsquo;25</span><span class="year">Jun 2025</span></div>
+    <div class="pub__title">V2Dial: Unification of Video and Visual Dialog via Multimodal Experts</div>
+    <div class="pub__authors"><span class="me">Adnen Abdessaied</span>, Anna Rohrbach, Marcus Rohrbach, Andreas Bulling</div>
+    <div class="pub__links">
+      <a class="is-arxiv" href="https://arxiv.org/abs/2503.02063" target="_blank" rel="noopener" aria-label="Read on arXiv">
+        <img src="assets/img/arxiv.svg" alt=""><span>Paper</span>
+      </a>
+      <a class="is-github" href="https://git.hcics.simtech.uni-stuttgart.de/public-projects/V2Dial" target="_blank" rel="noopener" aria-label="View source code">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg><span>Code</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="pub">
+    <div class="pub__meta"><span class="venue">ECCV &rsquo;24</span><span class="year">Jul 2024</span></div>
+    <div class="pub__title">Multi-Modal Video Dialog State Tracking in the Wild</div>
+    <div class="pub__authors"><span class="me">Adnen Abdessaied</span>, Lei Shi, Andreas Bulling</div>
+    <div class="pub__links">
+      <a class="is-arxiv" href="https://arxiv.org/abs/2407.02218" target="_blank" rel="noopener" aria-label="Read on arXiv">
+        <img src="assets/img/arxiv.svg" alt=""><span>Paper</span>
+      </a>
+      <a class="is-github" href="https://github.com/adnenabdessaied/MST-MIXER" target="_blank" rel="noopener" aria-label="View source on GitHub">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg><span>Code</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="pub">
+    <div class="pub__meta"><span class="venue">ACL &rsquo;24</span><span class="year">Aug 2024</span></div>
+    <div class="pub__title">Limits of Theory of Mind Modelling in Dialogue-Based Collaborative Plan Acquisition</div>
+    <div class="pub__authors">Matteo Bortoletto, Constantin Ruhdorfer, <span class="me">Adnen Abdessaied</span>, Lei Shi, Andreas Bulling</div>
+    <div class="pub__links">
+      <a class="is-arxiv" href="https://arxiv.org/abs/2405.12621" target="_blank" rel="noopener" aria-label="Read on arXiv">
+        <img src="assets/img/arxiv.svg" alt=""><span>Paper</span>
+      </a>
+      <a class="is-github" href="https://git.hcics.simtech.uni-stuttgart.de/public-projects/limits-of-tom" target="_blank" rel="noopener" aria-label="View source code">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg><span>Code</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="pub">
+    <div class="pub__meta"><span class="venue">COLING &rsquo;24</span><span class="year">May 2024</span></div>
+    <div class="pub__title">OLViT: Multi-Modal State Tracking via Attention-Based Embeddings for Video-Grounded Dialog</div>
+    <div class="pub__authors"><span class="me">Adnen Abdessaied</span>, Manuel von Hochmeister, Andreas Bulling</div>
+    <div class="pub__links">
+      <a class="is-arxiv" href="https://arxiv.org/abs/2402.13146" target="_blank" rel="noopener" aria-label="Read on arXiv">
+        <img src="assets/img/arxiv.svg" alt=""><span>Paper</span>
+      </a>
+      <a class="is-github" href="https://github.com/adnenabdessaied/OLViT" target="_blank" rel="noopener" aria-label="View source on GitHub">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg><span>Code</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="pub">
+    <div class="pub__meta"><span class="venue">WACV &rsquo;24</span><span class="year">Jan 2024</span></div>
+    <div class="pub__title">VD-GR: Boosting Visual Dialog with Cascaded Spatial-Temporal Multi-Modal GRaphs</div>
+    <div class="pub__authors"><span class="me">Adnen Abdessaied</span>, Lei Shi, Andreas Bulling</div>
+    <div class="pub__links">
+      <a class="is-arxiv" href="https://arxiv.org/abs/2310.16590" target="_blank" rel="noopener" aria-label="Read on arXiv">
+        <img src="assets/img/arxiv.svg" alt=""><span>Paper</span>
+      </a>
+      <a class="is-github" href="https://github.com/adnenabdessaied/VDGR" target="_blank" rel="noopener" aria-label="View source on GitHub">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg><span>Code</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="pub">
+    <div class="pub__meta"><span class="venue">COLING &rsquo;22 (oral)</span><span class="year">Oct 2022</span></div>
+    <div class="pub__title">Neuro-Symbolic Visual Dialog</div>
+    <div class="pub__authors"><span class="me">Adnen Abdessaied</span>, Mihai Bace, Andreas Bulling</div>
+    <div class="pub__links">
+      <a class="is-arxiv" href="https://arxiv.org/abs/2208.10353" target="_blank" rel="noopener" aria-label="Read on arXiv">
+        <img src="assets/img/arxiv.svg" alt=""><span>Paper</span>
+      </a>
+      <a class="is-github" href="https://github.com/adnenabdessaied/NSVD" target="_blank" rel="noopener" aria-label="View source on GitHub">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg><span>Code</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="pub">
+    <div class="pub__meta"><span class="venue">ACL RepL4NLP &rsquo;22</span><span class="year">May 2022</span></div>
+    <div class="pub__title">Video Language Co-Attention with Multimodal Fast-Learning Feature Fusion for VideoQA</div>
+    <div class="pub__authors"><span class="me">Adnen Abdessaied</span>, Ekta Sood, Andreas Bulling</div>
+    <div class="pub__links">
+      <a class="is-arxiv" href="https://aclanthology.org/2022.repl4nlp-1.15/" target="_blank" rel="noopener" aria-label="Read paper on ACL Anthology">
+        <img src="assets/img/arxiv.svg" alt=""><span>Paper</span>
+      </a>
+      <a class="is-github" href="https://github.com/adnenabdessaied/VLCN" target="_blank" rel="noopener" aria-label="View source on GitHub">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg><span>Code</span>
+      </a>
+    </div>
+  </article>
+</section>
+
+<!-- ─────────────────────────────── CV ──────────────────────────────── -->
+<section id="cv" class="reveal">
+  <p class="section-number"><span class="num">04</span> CV</p>
+
+  <a class="cv-card"
+     href="https://drive.google.com/file/d/1ayGCpppcoNxzk9WhPClZvsY7NX7q23ur/view?usp=sharing"
+     target="_blank" rel="noopener">
+    <div>
+      <span class="cv-card__label">Curriculum Vitae</span>
+      <div class="cv-card__title">Adnen Abdessaied &mdash; CV</div>
+      <div class="cv-card__hint">Hosted on Google Drive &middot; opens in a new tab</div>
+    </div>
+    <span class="btn">Download &nbsp;&darr;</span>
+  </a>
+</section>
+
+<!-- ─────────────────────────────── FOOTER ──────────────────────────── -->
+<footer class="site">
+  &copy; <span id="year">2026</span> Adnen Abdessaied  &middot;
+  <a href="https://github.com/adnenabdessaied/adnenabdessaied.github.io" target="_blank" rel="noopener">Source</a>
+</footer>
+
+<script src="assets/js/sleek.js" defer></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme toggle. The initial theme was already applied in <head>
+  // to avoid a flash of the wrong colours on first paint.
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var current = document.documentElement.getAttribute('data-theme') || 'light';
+      var next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
+    });
+  })();
+</script>
+</body>
+</html>

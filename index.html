@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Adnen Abdessaied</title>
-<meta name="description" content="Adnen Abdessaied — Member of Technical Staff at Black Forest Labs. VLM researcher working on grounded, multi-turn, and conversational vision-language models.">
+<meta name="description" content="Adnen Abdessaied — Member of Technical Staff at Black Forest Labs, researching unified multimodal models that can understand, plan, and generate.">
 <meta name="author" content="Adnen Abdessaied">
 <meta property="og:title" content="Adnen Abdessaied">
-<meta property="og:description" content="VLM researcher at Black Forest Labs.">
+<meta property="og:description" content="Member of Technical Staff at Black Forest Labs, researching unified multimodal models that can understand, plan, and generate.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adnenabdessaied.github.io">
 <meta property="og:image" content="https://adnenabdessaied.github.io/images/me_in_pixels.jpg">
@@ -354,6 +354,11 @@
     position: relative;
     z-index: 1;
   }
+  .hero__tag a {
+    color: var(--strong);
+    border-bottom: 1px dotted var(--accent);
+  }
+  .hero__tag a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   .hero h1 {
     font-size: clamp(2.4rem, 6vw, 4rem);
     font-weight: 700;
@@ -614,6 +619,39 @@
     border-bottom: 1px dotted var(--fg2);
   }
   .news .body a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .news .body a.hf-stats {
+    display: inline-flex;
+    gap: 0.6rem;
+    margin-left: 0.35rem;
+    padding: 0.05rem 0.55rem;
+    vertical-align: 0.05rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .news .body a.hf-stats[hidden] { display: none; }
+  .news .body a.hf-stats { align-items: center; }
+  .news .hf-logo { width: 1.15em; height: 1.15em; margin-right: -0.25rem; }
+  .news .tag-new {
+    display: inline-block;
+    margin-right: 0.15rem;
+    padding: 0.02rem 0.45rem;
+    vertical-align: 0.08rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    border-radius: 999px;
+  }
+  .news .body a.hf-stats:hover { color: var(--strong); border-color: var(--accent); }
 
   @media (max-width: 600px) {
     .news li { flex-direction: column; gap: 0.15rem; }
@@ -891,7 +929,7 @@
          loading="eager" decoding="sync" fetchpriority="high"
          onerror="this.style.opacity='0'">
   </div>
-  <div class="hero__tag">VLM Researcher &middot; Black Forest Labs</div>
+  <div class="hero__tag">Training unified multimodal models @ <a href="https://bfl.ai" target="_blank" rel="noopener">Black Forest Labs</a></div>
   <h1>Adnen Abdessaied</h1>
   <span class="hero__location"><span class="dot"></span> Freiburg, Germany</span>
 
@@ -926,8 +964,11 @@
   <p class="section-number"><span class="num">01</span> About</p>
 
   <p>
-    I am a Member of Technical Staff at <a href="https://bfl.ai/" target="_blank" rel="noopener">Black Forest Labs</a>
-    conducting frontier VLM research. Before that, I was an AI Researcher at
+    I am a Member of Technical Staff at <a href="https://bfl.ai/" target="_blank" rel="noopener">Black Forest Labs</a>,
+    where I research unified multimodal models that can understand, plan, and generate.
+    I was the main lead on <a href="https://bfl.ai/research/flung" target="_blank" rel="noopener">FLUNG 8B</a>,
+    the first language flow model trained from scratch that is competitive with open-source discrete diffusion
+    models of its size. Previously, I was an AI Researcher at
     <a href="https://aleph-alpha.com/" target="_blank" rel="noopener">Aleph Alpha Research</a>,
     where I worked on byte-level foundational models.
   </p>
@@ -951,7 +992,17 @@
 
   <div class="news">
     <ul>
-      <li><span class="date">01 Nov 2025</span><span class="body">Released <strong>FLUNG 8B</strong> - the first language flow model trained from scratch at this scale.</span></li>
+      <li><span class="date">04 Dec 2026</span><span class="body"><span class="tag-new">New</span> <strong>FLUNG 8B is out!</strong>
+        Our language flow model trained from scratch on 1T open tokens.
+        <a href="https://arxiv.org/abs/2612.06003" target="_blank" rel="noopener">Paper</a> &middot;
+        <a href="https://bfl.ai/research/flung" target="_blank" rel="noopener">Blog</a> &middot;
+        <a href="https://huggingface.co/black-forest-labs/flung-8b" target="_blank" rel="noopener">Weights</a>
+        <a class="hf-stats" href="https://huggingface.co/black-forest-labs/flung-8b" target="_blank" rel="noopener"
+           data-hf-model="black-forest-labs/flung-8b" hidden>
+          <img class="hf-logo" src="images/hf-logo.svg" alt="Hugging Face">
+          <span class="hf-stat" title="Downloads on Hugging Face (all time)">&darr; <span data-hf="downloadsAllTime"></span></span>
+          <span class="hf-stat" title="Likes on Hugging Face">&hearts; <span data-hf="likes"></span></span>
+        </a></span></li>
       <li><span class="date">01 Nov 2025</span><span class="body">Joined <strong>Black Forest Labs</strong> as a Member of Technical Staff &mdash; VLM Researcher.</span></li>
       <li><span class="date">29 Apr 2025</span><span class="body">Defended my PhD thesis <strong>with highest distinction (summa cum laude)</strong>.</span></li>
       <li><span class="date">28 Apr 2025</span><span class="body">Received a travel award from <strong>CVPR&rsquo;25</strong>.</span></li>
@@ -1142,6 +1193,25 @@
 <script src="assets/js/sleek.js" defer></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Live Hugging Face download and like counts for news items with a data-hf-model badge.
+  // The badge stays hidden if the API cannot be reached.
+  (function () {
+    var fmt = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+    document.querySelectorAll('[data-hf-model]').forEach(function (badge) {
+      var url = 'https://huggingface.co/api/models/' + badge.dataset.hfModel +
+                '?expand[]=downloadsAllTime&expand[]=likes';
+      fetch(url)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (info) {
+          badge.querySelectorAll('[data-hf]').forEach(function (el) {
+            el.textContent = fmt.format(info[el.dataset.hf] || 0);
+          });
+          badge.hidden = false;
+        })
+        .catch(function () { /* leave the badge hidden */ });
+    });
+  })();
 
   // Theme toggle. The initial theme was already applied in <head>
   // to avoid a flash of the wrong colours on first paint.
